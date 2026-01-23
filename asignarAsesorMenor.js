@@ -2,7 +2,12 @@ function asignarAsesorMenor() {
   const hojaObjetivo = "Data Junior";
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(hojaObjetivo);
 
-  const asesores = ["César Mazo", "Daniel Jabana", "Sebastián Acevedo"];
+  const asesores = [
+    "Angely Estrada",
+    "César Mazo",
+    "Daniel Jabana",
+    "Sebastián Acevedo",
+  ];
 
   const COL_A = 1; // Asesor final (ÚNICA columna que se escribe)
   const COL_B = 2; // Lead (si está vacío, no se asigna)
@@ -57,7 +62,7 @@ function asignarAsesorMenor() {
   // Si no hay estado guardado, inferimos el estado simulando el historial:
   // - Avanza ciclo cuando A tiene asesor y G = "Sin asignación" o G es asesor
   if (nextIdx === null) {
-    nextIdx = 0; // arranca en César
+    nextIdx = 0; // arranca en Angely
     for (let i = 1; i < data.length; i++) {
       const lead = String(data[i][COL_B - 1] ?? "").trim();
       if (!lead) continue;
