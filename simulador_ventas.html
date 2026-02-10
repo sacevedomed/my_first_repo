@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de ventas</title>
+  <style>
+    .notification {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100%);
+      width: 90%;
+      max-width: 400px;
+      background-color: white;
+      border-radius: 12px;
+      padding: 10px;
+      z-index: 9999;
+      display: block;
+      color: black;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      opacity: 0;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .notification.show {
+      transform: translateX(-50%) translateY(10px);
+      opacity: 1;
+    }
+
+    .notification img {
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      float: left;
+      margin-right: 10px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      font-size: clamp(14px, 2vw, 18px);
+      color: black;
+    }
+
+    .notification div {
+      line-height: 1.4;
+    }
+
+    #location {
+      font-weight: bold;
+      font-size: clamp(13px, 2.5vw, 16px);
+    }
+
+    #purchase {
+      font-size: clamp(12px, 2.2vw, 15px);
+    }
+
+    #time {
+      font-size: clamp(11px, 2vw, 14px);
+    }
+  </style>
+</head>
+<body>
+  <div class="notification" id="notification">
+    <div>
+      <img
+        class="product-image"
+        id="product-image"
+        src="https://cdn.shopify.com/s/files/1/0741/0319/3768/files/20251213_0338_Magnesium_Complex_Focus_remix_01kcbdntvzen69rg2h9wat2xx5.png?v=1770755242"
+        alt="Producto"
+      />
+      <div class="close-btn" onclick="closeNotification()">X</div>
+      <div id="location">Carlos Hernández de Neiva compró</div>
+      <div id="purchase">Magnesium Complex</div>
+      <div id="time">hace 1 hora</div>
+    </div>
+  </div>
+
+  <script>
+    const locations = [
+      "Leticia", "Medellín", "Arauca", "Barranquilla", "Bogotá", "Cartagena", "Tunja", "Manizales",
+      "Florencia", "Yopal", "Popayán", "Valledupar", "Quibdó", "Montería", "Bogotá D.C.", "Inírida",
+      "San José del Guaviare", "Neiva", "Riohacha", "Santa Marta", "Villavicencio", "Pasto", "Cúcuta",
+      "Mocoa", "Armenia", "Pereira", "San Andrés", "Bucaramanga", "Sincelejo", "Ibagué", "Cali", "Mitú",
+      "Puerto Carreño"
+    ];
+
+    const personNames = [
+      "Juanita Gomez", "Lucia Sanchez", "Leonor Gutierrez", "Maria Garcia", "Estefania Torres",
+      "Carmen Rodriguez", "Carla Hernández", "Ana Gonzales", "Yuliana Pérez", "Thalia Suarez",
+      "Carmen Benavides", "Diana Mendoza", "Valentina Piedrahita", "Katherine Mendoza", "Ana Acevedo",
+      "Melissa Giraldo", "Valeria Acevedo", "Tatiana Florez", "Valeria Acevedo", "Angela Florez", "Isabel Ramirez"
+    ];
+
+    const times = [
+      "hace 9 minutos", "hace 42 minutos", "hace 15 minutos", "hace 23 minutos", "hace 7 minutos",
+      "hace 3 horas", "hace 2 minutos", "hace 5 horas", "hace 1 minuto", "hace 23 horas",
+      "hace 1 hora", "hace 5 minutos"
+    ];
+
+    const productName = "Enterizo en tela Suplex Calidad Premium";
+    const notification = document.getElementById("notification");
+    let hideTimer;
+
+    function closeNotification() {
+      notification.classList.remove("show");
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+      }
+    }
+
+    function randomFrom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function showNotification() {
+      const randomName = randomFrom(personNames);
+      const randomLocation = randomFrom(locations);
+      const randomTime = randomFrom(times);
+
+      document.getElementById("location").innerText = `${randomName} en ${randomLocation} compró:`;
+      document.getElementById("purchase").innerText = productName;
+      document.getElementById("time").innerText = randomTime;
+
+      notification.classList.add("show");
+
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+      }
+
+      hideTimer = setTimeout(() => {
+        notification.classList.remove("show");
+      }, 8000);
+    }
+
+    setTimeout(() => {
+      showNotification();
+      setInterval(showNotification, 28000);
+    }, 6000);
+  </script>
+</body>
+</html>
